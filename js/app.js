@@ -589,7 +589,7 @@
       showingOriginal = !showingOriginal;
       groupImg.style.opacity = '0.45';
       setTimeout(() => {
-        groupImg.src = showingOriginal ? 'assets/friends-group-original.jpg' : 'assets/friends-group-celebration.jpg';
+        groupImg.src = showingOriginal ? 'assets/friends-group-original.jpg' : 'assets/friends-group-celebration.jpg?v=centerpiece1';
         groupImg.style.opacity = '1';
       }, 180);
 
@@ -600,7 +600,7 @@
 
     if (groupExpandBtn) {
       groupExpandBtn.addEventListener('click', () => {
-        const src = showingOriginal ? 'assets/friends-group-original.jpg' : 'assets/friends-group-celebration.jpg';
+        const src = showingOriginal ? 'assets/friends-group-original.jpg' : 'assets/friends-group-celebration.jpg?v=centerpiece1';
         const cap = showingOriginal ? 'Original Class Photo Memory' : 'Everyone Dressed Up for Sree’s Birthday Celebration';
         if (window.SreeOpenLightbox) window.SreeOpenLightbox(src, cap);
       });
