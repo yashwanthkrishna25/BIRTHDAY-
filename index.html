@@ -128,7 +128,10 @@
     <div class="orb orb-3"></div>
   </div>
 
-  <!-- Full-Screen 2D FX Canvas -->
+  <!-- Background Luminous Butterflies Canvas (sits BEHIND main content so text stays crystal clear) -->
+  <canvas id="butterflyBgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Full-Screen Foreground FX Canvas (Cursor Sparkle Trail, Confetti, Petals) -->
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
   <!-- Birthday Song Audio (Uploaded Female Birthday Song MP3) -->
@@ -319,14 +322,14 @@
             </div>
 
             <div class="group-overlay-bottom">
-              <p class="group-banner-script">Happiest Birthday, Sree — From All of Us</p>
+              <p class="group-banner-script">Happy Birthday Bindu — From All of Us</p>
             </div>
           </div>
 
           <div class="group-toolbar">
             <div class="group-toolbar-info">
               <h3>Live Celebration Stage</h3>
-              <p>Switch between the festive birthday makeover and the original memory, or trigger a squad celebration burst.</p>
+              <p>Celebrating with our class squad, festive outfits, birthday banner &amp; cake—tap Cheer &amp; Sparklers!</p>
             </div>
             <div class="group-toolbar-actions">
               <button class="btn-primary" id="cheerGroupBtn" type="button">
@@ -343,7 +346,68 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE FIREWORKS, CRACKERS & WISH LANTERNS STAGE (Replaces Song Studio Box) -->
+    <!-- DIRECT CELEBRATION VIDEOS (16:9 Cropped Countdown Fireworks & Sky Lanterns) -->
+    <section class="section cinema-section" id="celebration-videos">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">Celebration Cinema</span>
+          <h2 class="section-title word-reveal" data-word-reveal>Happy Birthday, Bindu — Grand Visuals</h2>
+          <p class="section-subtitle">
+            Watch the golden fireworks countdown and floating sky wish lanterns in crisp widescreen motion.
+          </p>
+        </div>
+
+        <div class="cinema-grid">
+          <article class="video-card glass-panel liquid-metal-shell reveal-up">
+            <div class="video-frame-16x9">
+              <video
+                src="assets/celebration-fireworks.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="auto"
+                aria-label="Happy Birthday Bindu golden fireworks countdown video"
+              ></video>
+              <div class="video-overlay-label">
+                <span class="stage-pill">
+                  <svg class="ico"><use href="#ico-sparkle" /></svg>
+                  <span>Happy Birthday Bindu • Countdown</span>
+                </span>
+              </div>
+              <div class="video-bottom-caption">
+                <span class="video-script">Happy Birthday, Bindu</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card glass-panel liquid-metal-shell reveal-up delay-1">
+            <div class="video-frame-16x9">
+              <video
+                src="assets/celebration-lanterns.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="auto"
+                aria-label="Happy Birthday Bindu glowing sky lanterns video"
+              ></video>
+              <div class="video-overlay-label">
+                <span class="stage-pill">
+                  <svg class="ico"><use href="#ico-flame" /></svg>
+                  <span>Wish Lanterns • Night Sky</span>
+                </span>
+              </div>
+              <div class="video-bottom-caption">
+                <span class="video-script">May Every Wish Come True, Bindu</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FIREWORKS, CRACKERS & WISH LANTERNS STAGE -->
     <section class="section fireworks-section" id="fireworks-stage">
       <div class="container">
         <div class="section-header reveal-up">

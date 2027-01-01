@@ -22,8 +22,14 @@
      ======================================================================== */
   const canvas = document.getElementById('fxCanvas');
   const ctx = canvas.getContext('2d');
+  const butterflyCanvas = document.getElementById('butterflyBgCanvas');
+  const bctx = butterflyCanvas ? butterflyCanvas.getContext('2d') : null;
   let width = (canvas.width = window.innerWidth);
   let height = (canvas.height = window.innerHeight);
+  if (butterflyCanvas) {
+    butterflyCanvas.width = width;
+    butterflyCanvas.height = height;
+  }
 
   const PALETTE = ['#ff4fa3', '#f6d38b', '#ffe6a7', '#e11d74', '#ffffff', '#f472b6'];
   const fireflies = [];
@@ -32,6 +38,10 @@
   function resizeCanvas() {
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
+    if (butterflyCanvas) {
+      butterflyCanvas.width = width;
+      butterflyCanvas.height = height;
+    }
   }
   window.addEventListener('resize', resizeCanvas);
 
@@ -213,113 +223,32 @@
   let lastTime = performance.now();
   let fxRafId = null;
 
-  /* Scroll-reactive & pointer-interactive Luminous Swallowtail Butterflies */
-  function createButterflyWingSprite(coreHex, midHex, tipHex, rimHex) {
-    const w = 130;
-    const h = 160;
-    const off = document.createElement('canvas');
-    off.width = w;
-    off.height = h;
-    const octx = off.getContext('2d');
-
-    // Origin at thorax on left edge (x=6, y=82) extending right
-    octx.translate(6, 82);
-
-    // Upper forewing (sweeping swallowtail silhouette)
-    const foreGrad = octx.createRadialGradient(8, -10, 4, 52, -32, 95);
-    foreGrad.addColorStop(0, '#ffffff');
-    foreGrad.addColorStop(0.18, coreHex);
-    foreGrad.addColorStop(0.55, midHex);
-    foreGrad.addColorStop(1, tipHex);
-
-    octx.save();
-    octx.globalAlpha = 0.86;
-    octx.fillStyle = foreGrad;
-    octx.beginPath();
-    octx.moveTo(0, -4);
-    octx.bezierCurveTo(22, -48, 76, -84, 114, -72);
-    octx.bezierCurveTo(122, -52, 106, -24, 92, -10);
-    octx.bezierCurveTo(68, 2, 30, 4, 0, 2);
-    octx.closePath();
-    octx.fill();
-    octx.lineWidth = 1.8;
-    octx.strokeStyle = rimHex;
-    octx.stroke();
-
-    // Lower hindwing with graceful swallowtail tip
-    const hindGrad = octx.createRadialGradient(8, 12, 3, 42, 26, 72);
-    hindGrad.addColorStop(0, '#ffffff');
-    hindGrad.addColorStop(0.24, coreHex);
-    hindGrad.addColorStop(0.7, midHex);
-    hindGrad.addColorStop(1, tipHex);
-
-    octx.globalAlpha = 0.80;
-    octx.fillStyle = hindGrad;
-    octx.beginPath();
-    octx.moveTo(0, 2);
-    octx.bezierCurveTo(34, 4, 72, 10, 78, 30);
-    octx.bezierCurveTo(78, 44, 62, 54, 52, 68);
-    octx.bezierCurveTo(45, 74, 42, 62, 34, 54);
-    octx.bezierCurveTo(16, 48, 4, 28, 0, 6);
-    octx.closePath();
-    octx.fill();
-    octx.lineWidth = 1.5;
-    octx.strokeStyle = rimHex;
-    octx.stroke();
-
-    // Delicate glowing veins on forewing & hindwing
-    octx.globalAlpha = 0.55;
-    octx.strokeStyle = '#ffffff';
-    octx.lineWidth = 0.9;
-    const veins = [
-      [0, -3, 44, -36, 98, -62],
-      [0, -2, 48, -24, 94, -38],
-      [0, 0, 42, -10, 82, -16],
-      [0, 3, 30, 18, 66, 30],
-      [0, 4, 24, 30, 48, 56],
-    ];
-    for (const [x0, y0, cx1, cy1, x1, y1] of veins) {
-      octx.beginPath();
-      octx.moveTo(x0, y0);
-      octx.quadraticCurveTo(cx1, cy1, x1, y1);
-      octx.stroke();
-    }
-
-    // Translucent stardust dots inside wing membrane
-    octx.globalAlpha = 0.85;
-    octx.fillStyle = '#ffffff';
-    const glints = [
-      [68, -42, 1.8], [86, -54, 1.4], [98, -62, 2.0], [74, -24, 1.3],
-      [54, -28, 1.2], [52, 26, 1.6], [42, 40, 1.3], [62, 36, 1.5],
-    ];
-    for (const [gx, gy, gr] of glints) {
-      octx.beginPath();
-      octx.arc(gx, gy, gr, 0, Math.PI * 2);
-      octx.fill();
-    }
-    octx.restore();
-    return off;
+  /* Scroll-reactive & pointer-interactive Background Real Glowing Butterflies */
+  function loadButterflySprite(src) {
+    const img = new Image();
+    img.src = src;
+    return img;
   }
 
   const WING_SPRITES = [
     {
-      wing: createButterflyWingSprite('#a5f3fc', 'rgba(56, 189, 248, 0.78)', 'rgba(139, 92, 246, 0.42)', 'rgba(186, 230, 253, 0.92)'),
+      img: loadButterflySprite('assets/butterfly-cyan.png'),
       trail: '#38bdf8',
       spark: '#bae6fd',
     },
     {
-      wing: createButterflyWingSprite('#fbcfe8', 'rgba(244, 114, 182, 0.78)', 'rgba(192, 132, 252, 0.42)', 'rgba(253, 230, 138, 0.9)'),
+      img: loadButterflySprite('assets/butterfly-pink.png'),
       trail: '#f472b6',
       spark: '#fbcfe8',
     },
     {
-      wing: createButterflyWingSprite('#fef3c7', 'rgba(251, 191, 36, 0.76)', 'rgba(244, 63, 94, 0.36)', 'rgba(255, 247, 204, 0.94)'),
-      trail: '#fbbf24',
-      spark: '#fde68a',
+      img: loadButterflySprite('assets/butterfly-blue.png'),
+      trail: '#60a5fa',
+      spark: '#c4b5fd',
     },
   ];
 
-  const BUTTERFLY_COUNT = 10;
+  const BUTTERFLY_COUNT = 9;
   const butterflies = new Array(BUTTERFLY_COUNT).fill(null).map((_, idx) => {
     const style = WING_SPRITES[idx % WING_SPRITES.length];
     const startX = randomRange(60, Math.max(260, width - 60));
@@ -327,9 +256,9 @@
     return {
       x: startX,
       y: startY,
-      vx: randomRange(-42, 42) || 26,
-      vy: randomRange(-28, 20),
-      scale: randomRange(0.26, 0.42),
+      vx: randomRange(-40, 40) || 24,
+      vy: randomRange(-24, 18),
+      size: randomRange(54, 82),
       wingPhase: randomRange(0, Math.PI * 2),
       turnPhase: randomRange(0, Math.PI * 2),
       style,
@@ -351,76 +280,46 @@
   );
 
   function drawButterfly(b) {
-    // 1. Flowing luminous comet/stardust ribbon behind the butterfly
+    const targetCtx = bctx || ctx;
+    // 1. Flowing luminous comet ribbon behind the butterfly
     if (b.trail.length > 2) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
+      targetCtx.save();
+      targetCtx.globalCompositeOperation = 'lighter';
       for (let t = 1; t < b.trail.length; t++) {
         const p0 = b.trail[t - 1];
         const p1 = b.trail[t];
-        // Skip wrap-around jumps across viewport edges
         if (Math.hypot(p1.x - p0.x, p1.y - p0.y) > 90) continue;
         const ratio = t / b.trail.length;
-        ctx.globalAlpha = ratio * 0.42;
-        ctx.strokeStyle = b.style.trail;
-        ctx.lineWidth = ratio * (b.scale * 16);
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(p0.x, p0.y);
-        ctx.lineTo(p1.x, p1.y);
-        ctx.stroke();
+        targetCtx.globalAlpha = ratio * 0.52;
+        targetCtx.strokeStyle = b.style.trail;
+        targetCtx.lineWidth = ratio * (b.size * 0.14);
+        targetCtx.lineCap = 'round';
+        targetCtx.beginPath();
+        targetCtx.moveTo(p0.x, p0.y);
+        targetCtx.lineTo(p1.x, p1.y);
+        targetCtx.stroke();
       }
-      ctx.restore();
+      targetCtx.restore();
     }
 
+    const img = b.style.img;
+    if (!img || !img.complete || !img.naturalWidth) return;
+
     const flap = Math.cos(b.wingPhase);
-    const wingScaleX = 0.22 + 0.78 * Math.abs(flap);
-    const heading = Math.atan2(b.vy, b.vx) + Math.PI * 0.5;
+    const wingScaleX = 0.52 + 0.48 * Math.abs(flap);
+    const heading = Math.atan2(b.vy, b.vx) * 0.25;
 
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
+    targetCtx.save();
+    targetCtx.globalCompositeOperation = 'lighter';
+    targetCtx.translate(b.x, b.y);
+    targetCtx.rotate(heading);
+    targetCtx.scale(wingScaleX, 1);
+    targetCtx.globalAlpha = 0.88;
 
-    // Core glow flare around thorax
-    const glowR = 46 * b.scale;
-    ctx.globalAlpha = 0.55;
-    ctx.drawImage(SPRITE_GOLD, b.x - glowR, b.y - glowR, glowR * 2, glowR * 2);
-
-    ctx.translate(b.x, b.y);
-    ctx.rotate(heading * 0.55);
-
-    const w = 130 * b.scale;
-    const h = 160 * b.scale;
-    const pivotY = -82 * b.scale;
-    const pivotX = -6 * b.scale;
-
-    // Right translucent swallowtail wing
-    ctx.save();
-    ctx.scale(wingScaleX, 1);
-    ctx.globalAlpha = 0.92;
-    ctx.drawImage(b.style.wing, pivotX, pivotY, w, h);
-    ctx.restore();
-
-    // Left mirrored translucent swallowtail wing
-    ctx.save();
-    ctx.scale(-wingScaleX, 1);
-    ctx.globalAlpha = 0.92;
-    ctx.drawImage(b.style.wing, pivotX, pivotY, w, h);
-    ctx.restore();
-
-    // Luminous body + slender curved antennae
-    ctx.globalAlpha = 0.95;
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(0, -18 * b.scale);
-    ctx.lineTo(0, 20 * b.scale);
-    ctx.moveTo(0, -16 * b.scale);
-    ctx.quadraticCurveTo(-12 * b.scale, -34 * b.scale, -20 * b.scale, -32 * b.scale);
-    ctx.moveTo(0, -16 * b.scale);
-    ctx.quadraticCurveTo(12 * b.scale, -34 * b.scale, 20 * b.scale, -32 * b.scale);
-    ctx.stroke();
-
-    ctx.restore();
+    const drawW = b.size;
+    const drawH = (img.naturalHeight / img.naturalWidth) * b.size;
+    targetCtx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+    targetCtx.restore();
   }
 
   function renderFX(now) {
@@ -433,6 +332,7 @@
     lastTime = now;
 
     ctx.clearRect(0, 0, width, height);
+    if (bctx) bctx.clearRect(0, 0, width, height);
 
     if (emitter.hasPointer && TRAIL_CAPACITY > 0) {
       emitter.x = damp(emitter.x, emitter.px, 16, dt);
@@ -1196,27 +1096,27 @@
 
     function sampleNamePoints(topText, mainText) {
       const off = document.createElement('canvas');
-      off.width = 460;
-      off.height = 180;
+      off.width = 680;
+      off.height = 220;
       const octx = off.getContext('2d');
       octx.clearRect(0, 0, off.width, off.height);
       octx.fillStyle = '#ffffff';
       octx.textAlign = 'center';
       octx.textBaseline = 'middle';
 
-      octx.font = '700 28px "Plus Jakarta Sans", sans-serif';
-      octx.fillText(topText, off.width / 2, 42);
-      octx.font = '700 84px "Cormorant Garamond", Georgia, serif';
-      octx.fillText(mainText, off.width / 2, 118);
+      octx.font = '700 32px Arial, sans-serif';
+      octx.fillText(topText.split('').join(' '), off.width / 2, 52);
+      octx.font = '700 94px Georgia, serif';
+      octx.fillText(mainText.split('').join(' '), off.width / 2, 140);
 
       const imgData = octx.getImageData(0, 0, off.width, off.height).data;
       const pts = [];
       const step = sw < 480 ? 5 : 4;
-      const scaleX = (sw * 0.78) / off.width;
-      const scaleY = (sh * 0.48) / off.height;
+      const scaleX = (sw * 0.84) / off.width;
+      const scaleY = (sh * 0.56) / off.height;
       const scale = Math.min(scaleX, scaleY);
       const offsetX = sw * 0.5 - (off.width * scale) / 2;
-      const offsetY = sh * 0.42 - (off.height * scale) / 2;
+      const offsetY = sh * 0.44 - (off.height * scale) / 2;
 
       for (let py = 0; py < off.height; py += step) {
         for (let px = 0; px < off.width; px += step) {
@@ -1225,7 +1125,7 @@
             pts.push({
               tx: offsetX + px * scale,
               ty: offsetY + py * scale,
-              isMain: py > 70,
+              isMain: py > 85,
             });
           }
         }
